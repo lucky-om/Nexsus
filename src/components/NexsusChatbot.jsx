@@ -22,12 +22,12 @@ const LEGAL_KNOWLEDGE_BASE = {
   'cyber stalking': 'Cyber stalking is an offence under BNS Section 78 and IT Act Section 67. If someone repeatedly contacts you online causing fear: (1) Block the person and document all contacts. (2) File complaint at cybercrime.gov.in. (3) Approach High Court for protection order. (4) Contact Women Helpline: 1091.',
   'ransomware': 'Ransomware attacks: (1) DO NOT pay the ransom without legal advice. (2) Immediately report to CERT-In (mandatory within 6 hours for organizations). (3) Isolate infected systems. (4) Preserve all forensic evidence. (5) File FIR with Cyber Crime PS. Sections: IT Act 43 + 66 + potentially 66F if critical infrastructure.',
   'cert-in': 'CERT-In (Indian Computer Emergency Response Team) is India\'s national cybersecurity agency. They handle incident reporting, vulnerability coordination, and cyberattack response. For incidents: email incident@cert-in.org.in or call +91-11-24368572. Mandatory reporting: ransomware, data breaches, CII attacks — within 6 hours of detection.',
-  'fir': 'To file a Cyber Crime FIR: (1) Visit your nearest Cyber Crime Police Station. (2) Or file online at cybercrime.gov.in. (3) Bring: printouts of evidence, device (if possible), screenshots, transaction IDs. (4) The police MUST register FIR under Section 154 CrPC — they cannot refuse. (5) Get FIR acknowledgment receipt. You can also use the Nexsus FIR Builder on this platform!',
+  'fir': 'To file a Cyber Crime FIR: (1) Visit your nearest Cyber Crime Police Station. (2) Or file online at cybercrime.gov.in. (3) Bring: printouts of evidence, device (if possible), screenshots, transaction IDs. (4) The police MUST register FIR under Section 154 CrPC — they cannot refuse. (5) Get FIR acknowledgment receipt.',
   'sha256': 'SHA-256 (Secure Hash Algorithm 256-bit) is a cryptographic hash function that produces a unique 64-character hex fingerprint of any data. In court under BSA Section 65B, the SHA-256 hash of digital evidence must match from collection to presentation. Any tampering changes the hash — proving evidence manipulation.',
   'iso 27001': 'ISO/IEC 27001 is the international standard for Information Security Management Systems (ISMS). It requires: risk assessment, security controls, audit trails, incident management, and continuous improvement. In India, it\'s the benchmark for "reasonable security" under IT Act Section 43A.',
   'nist': 'NIST Cybersecurity Framework (CSF 2.0) has 6 functions: GOVERN (policies & accountability), IDENTIFY (asset risk), PROTECT (safeguards), DETECT (anomaly detection), RESPOND (incident response), RECOVER (restoration). Widely used for compliance and security posture assessment.',
   'hello': 'Namaste! 🙏 I\'m Nexsus AI, your Indian Cyber Law assistant. I can help you with: IT Act sections, DPDP Act, BSA 65B evidence rules, phishing/stalking remedies, CERT-In reporting, GDPR cross-border rules, and filing cyber crime complaints. What would you like to know?',
-  'help': 'I can assist with: \n• IT Act 2000/2008 sections (43, 65, 66, 66C, 66D, 66E, 66F, 67)\n• DPDP Act 2023 compliance\n• BSA Section 65B & Chain of Custody\n• How to report cyber crimes (1930, cybercrime.gov.in)\n• GDPR cross-border rules\n• CERT-In mandatory reporting\n• ISO 27001 & NIST framework\n• FIR filing guidance\nJust ask me anything!',
+  'help': 'I can assist with: \n• IT Act 2000/2008 sections (43, 65, 66, 66C, 66D, 66E, 66F, 67)\n• DPDP Act 2023 compliance\n• BSA Section 65B & Chain of Custody\n• How to report cyber crimes (1930, cybercrime.gov.in)\n• GDPR cross-border rules\n• CERT-In mandatory reporting\n• ISO 27001 & NIST framework\nJust ask me anything!',
 };
 
 function getOfflineResponse(message) {
@@ -76,7 +76,6 @@ const SUGGESTION_CHIPS = [
   'How to report phishing?',
   'Explain Chain of Custody',
   'What is DPDP Act 2023?',
-  'How to file a cyber FIR?',
   'What is CERT-In?',
 ];
 

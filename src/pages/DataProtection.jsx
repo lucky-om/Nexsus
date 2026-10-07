@@ -18,7 +18,7 @@ export default function DataProtection() {
             {
               icon: Database,
               title: '1. Data Collection',
-              content: 'Nexsus CyberLaw is a 100% client-side static web application. We do not collect, store, or transmit any personal data to external servers. All simulations, hash computations, and FIR drafts are generated entirely in your browser using browser-native APIs (Web Crypto API, jsPDF). No user data is sent to our servers.',
+              content: 'Nexsus CyberLaw is a 100% client-side static web application. We do not collect, store, or transmit any personal data to external servers. All simulations and hash computations are generated entirely in your browser using browser-native APIs (Web Crypto API). No user data is sent to our servers.',
             },
             {
               icon: Shield,

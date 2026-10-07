@@ -12,16 +12,14 @@ import PhishingLab from './pages/PhishingLab';
 import HarassmentLab from './pages/HarassmentLab';
 import HashEvidenceLab from './pages/HashEvidenceLab';
 import GovernanceHub from './pages/GovernanceHub';
-import FIRGenerator from './pages/FIRGenerator';
 import DataProtection from './pages/DataProtection';
 import Terms from './pages/Terms';
 
 const pageVariants = {
-  initial: { opacity: 0, scale: 0.96, filter: 'blur(10px)' },
+  initial: { opacity: 0, scale: 0.96 },
   animate: { 
     opacity: 1, 
     scale: 1, 
-    filter: 'blur(0px)',
     transition: { 
       duration: 0.8, 
       ease: [0.16, 1, 0.3, 1] 
@@ -30,7 +28,6 @@ const pageVariants = {
   exit: { 
     opacity: 0, 
     scale: 1.04, 
-    filter: 'blur(10px)',
     transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } 
   },
 };
@@ -64,7 +61,7 @@ function InitialLoader() {
       {loading && (
         <motion.div 
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.1, filter: 'blur(20px)' }}
+          exit={{ opacity: 0, scale: 1.1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center"
         >
@@ -122,7 +119,6 @@ function AnimatedRoutes() {
           <Route path="/simulations/harassment" element={<HarassmentLab />} />
           <Route path="/simulations/forensics" element={<HashEvidenceLab />} />
           <Route path="/governance" element={<GovernanceHub />} />
-          <Route path="/report-generator" element={<FIRGenerator />} />
           <Route path="/privacy-policy" element={<DataProtection />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="*" element={

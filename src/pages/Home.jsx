@@ -45,7 +45,6 @@ export default function Home() {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
   const heroY = useTransform(smoothProgress, [0, 0.5], [0, 150]);
-  const heroOpacity = useTransform(smoothProgress, [0, 0.2], [1, 0]);
   const modulesY = useTransform(smoothProgress, [0, 1], [100, -50]);
 
   const handleSearch = async (query) => {
@@ -80,12 +79,11 @@ export default function Home() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.9, filter: 'blur(10px)' },
+    hidden: { opacity: 0, y: 40, scale: 0.9 },
     show: { 
       opacity: 1, 
       y: 0, 
       scale: 1,
-      filter: 'blur(0px)',
       transition: { duration: 1, ease: appleEasing }
     }
   };
@@ -95,7 +93,7 @@ export default function Home() {
       
       {/* ─── HERO SECTION ─── */}
       <motion.section 
-        style={{ y: heroY, opacity: heroOpacity }}
+        style={{ y: heroY }}
         className="pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto relative z-10 min-h-[80vh] flex flex-col justify-center"
       >
         <motion.div
@@ -164,16 +162,16 @@ export default function Home() {
             {/* Live Results Panel */}
             <AnimatePresence mode="wait">
               {isSearching && (
-                <motion.div key="loading" initial={{ opacity: 0, height: 0, y: -20, filter: 'blur(10px)' }} animate={{ opacity: 1, height: 'auto', y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, height: 0, y: -20, filter: 'blur(10px)' }} transition={{ duration: 0.5, ease: appleEasing }} className="text-left">
+                <motion.div key="loading" initial={{ opacity: 0, height: 0, y: -20 }} animate={{ opacity: 1, height: 'auto', y: 0 }} exit={{ opacity: 0, height: 0, y: -20 }} transition={{ duration: 0.5, ease: appleEasing }} className="text-left">
                   <SkeletonResult />
                 </motion.div>
               )}
               {searchResult && !isSearching && (
                 <motion.div
                   key="result"
-                  initial={{ opacity: 0, y: 30, scale: 0.95, filter: 'blur(10px)' }}
-                  animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.6, ease: appleEasing }}
                   className="mt-8 p-8 bg-black/60 backdrop-blur-3xl border border-white/20 rounded-[32px] text-left shadow-[0_20px_60px_rgba(0,0,0,0.5)] relative overflow-hidden"
                 >
@@ -202,8 +200,8 @@ export default function Home() {
       {/* ─── MODULES ─── */}
       <motion.section style={{ y: modulesY }} className="py-32 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto relative z-20">
         <motion.div 
-          initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-150px" }}
           transition={{ duration: 1, ease: appleEasing }}
           className="text-center mb-24"
@@ -212,16 +210,15 @@ export default function Home() {
           <p className="text-[var(--color-apple-text-muted)] max-w-2xl mx-auto text-xl font-medium leading-relaxed">Specialized tools engineered to test boundaries, analyze statutes, and construct legally sound digital evidence.</p>
         </motion.div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
           {[
             { title: 'Law Directory', desc: 'Comprehensive explorer for IT Act 2000, BNS, BSA 2023, and DPDP Act.', to: '/laws', icon: Scale, delay: 0, gradient: 'from-blue-500/20 to-purple-500/20' },
-            { title: 'Attack Labs', desc: 'Live simulations of Phishing, Harassment, and Forensics environments.', to: '/simulations', icon: Crosshair, delay: 0.15, gradient: 'from-red-500/20 to-orange-500/20' },
-            { title: 'FIR Generator', desc: 'Legally-structured wizard that compiles evidence into a compliant PDF report.', to: '/report-generator', icon: FileText, delay: 0.3, gradient: 'from-emerald-500/20 to-teal-500/20' }
+            { title: 'Attack Labs', desc: 'Live simulations of Phishing, Harassment, and Forensics environments.', to: '/simulations', icon: Crosshair, delay: 0.15, gradient: 'from-red-500/20 to-orange-500/20' }
           ].map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 80, scale: 0.9, filter: 'blur(20px)' }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              initial={{ opacity: 0, y: 80, scale: 0.9 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: item.delay, ease: appleEasing }}
               whileHover={{ y: -12, scale: 1.02 }}
@@ -246,8 +243,8 @@ export default function Home() {
       {/* ─── GOV LINKS ─── */}
       <section className="py-32 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto mb-10 relative z-10 border-t border-white/10 bg-gradient-to-b from-transparent to-black/50">
         <motion.div 
-          initial={{ opacity: 0, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, filter: 'blur(0px)' }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1, ease: appleEasing }}
           className="text-center mb-20"

@@ -182,13 +182,9 @@ export default function SimulationsHub() {
           </div>
           <h3 className="text-3xl font-bold text-white mb-4 tracking-tight">Ready to Report a Real Incident?</h3>
           <p className="text-[var(--color-apple-text-muted)] mb-10 max-w-lg mx-auto text-[15px] leading-relaxed">
-            Use our FIR Builder to generate a legally structured complaint draft or go directly to the national cyber crime portal.
+            Use the official national cyber crime portal to generate a legally structured complaint draft.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/report-generator" className="apple-btn-primary px-8 h-14 flex items-center justify-center gap-3">
-              <Activity size={18} />
-              Build FIR Draft
-            </Link>
             <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer"
               className="apple-btn-secondary px-8 h-14 flex items-center justify-center gap-3 border border-white/10">
               cybercrime.gov.in

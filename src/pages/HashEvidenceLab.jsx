@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Hash, CheckCircle, AlertTriangle, Copy, Download, ChevronRight, ArrowLeft, Shield, FileText, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { sha256, sanitizeInput } from '../utils/cryptoHash';
-import { generateChainOfCustodyPDF } from '../utils/pdfExport';
 
 const DEMO_EVIDENCE = {
   original: `FORENSIC EVIDENCE DOCUMENT
@@ -64,18 +63,6 @@ export default function HashEvidenceLab() {
     await navigator.clipboard.writeText(text);
     setCopied(key);
     setTimeout(() => setCopied(''), 2000);
-  };
-
-  const downloadPDF = () => {
-    generateChainOfCustodyPDF({
-      label: 'Email Evidence — Phishing Case CYBER-2026-00451',
-      type: 'Email Header and Body (Electronic Record)',
-      timestamp: new Date().toISOString(),
-      custodian: 'Investigating Officer — Cyber Crime PS',
-      system: 'Gmail Server Logs (exported via IMAP)',
-      sha256: originalHash,
-      md5: originalHash.substring(0, 32),
-    });
   };
 
   const resetDemo = () => {
@@ -246,16 +233,6 @@ export default function HashEvidenceLab() {
             <RefreshCw size={14} />
             Reset Demo
           </button>
-          {computed && originalHash && (
-            <button
-              onClick={downloadPDF}
-              className="btn-cyber inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm border-cyber-emerald/40 text-cyber-emerald"
-              id="download-custody-pdf"
-            >
-              <Download size={14} />
-              Download BSA 65B Certificate
-            </button>
-          )}
         </div>
 
         {/* Verdict Panel */}

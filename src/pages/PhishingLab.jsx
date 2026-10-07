@@ -308,9 +308,6 @@ export default function PhishingLab() {
                 <button onClick={() => { setVerdict(false); setClickedFlags(new Set()); setActiveFlag(null); }} className="btn-cyber">
                   Reset Lab
                 </button>
-                <Link to="/report-generator" className="btn-cyber-solid inline-flex items-center gap-2 px-6 py-2.5 rounded-xl">
-                  Build FIR Draft <ChevronRight size={14} />
-                </Link>
               </div>
             </motion.div>
           )}

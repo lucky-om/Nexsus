@@ -7,7 +7,6 @@ const navLinks = [
   { to: '/laws', label: 'Law Directory' },
   { to: '/simulations', label: 'Simulations' },
   { to: '/governance', label: 'Governance' },
-  { to: '/report-generator', label: 'FIR Builder' },
 ];
 
 export default function Navbar() {

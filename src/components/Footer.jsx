@@ -34,7 +34,6 @@ export default function Footer() {
                 <li><Link to="/laws" className="text-[var(--color-apple-text-muted)] hover:text-white text-[13px] transition-colors">Law Directory</Link></li>
                 <li><Link to="/simulations" className="text-[var(--color-apple-text-muted)] hover:text-white text-[13px] transition-colors">Simulations</Link></li>
                 <li><Link to="/governance" className="text-[var(--color-apple-text-muted)] hover:text-white text-[13px] transition-colors">Governance</Link></li>
-                <li><Link to="/report-generator" className="text-[var(--color-apple-text-muted)] hover:text-white text-[13px] transition-colors">FIR Builder</Link></li>
               </ul>
             </div>
             <div>
